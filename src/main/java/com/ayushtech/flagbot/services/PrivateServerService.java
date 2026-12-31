@@ -144,7 +144,7 @@ public class PrivateServerService {
             long userId = event.getAuthor().getIdLong();
             int eventId = activeEvent.get(channelId).eventId;
             PrivateServerDao.getInstance().addEventEntries(userId, messageId, eventId);
-            event.getMessage().addReaction(Emoji.fromUnicode("U+2795")).queue();
+            event.getMessage().addReaction(Emoji.fromUnicode("U+2B06")).queue();
         } else {
             String messageContent = event.getMessage().getContentDisplay().toLowerCase();
             if (!isContainKeyword(messageContent)) return;
@@ -290,7 +290,7 @@ public class PrivateServerService {
         long channelId = event.getChannel().getIdLong();
         if (!activeEvent.containsKey(channelId)) return;
         String reactionEmojiFormatted = event.getEmoji().getFormatted();
-        if (!reactionEmojiFormatted.equals("➕")) return;
+        if (!reactionEmojiFormatted.equals("⬆")) return;
         long userId = event.getUser().getIdLong();
         Event voteEvent = activeEvent.get(channelId);
         long messageId = event.getMessageIdLong();
@@ -299,7 +299,7 @@ public class PrivateServerService {
             long previousVoteMessageId = voteEvent.voters.get(userId);
             if (previousVoteMessageId==messageId) return;
             event.getChannel().retrieveMessageById(previousVoteMessageId).queue(prevMsg ->
-                    prevMsg.removeReaction(Emoji.fromUnicode("U+2795"), event.getUser()).queue()
+                    prevMsg.removeReaction(Emoji.fromUnicode("U+2B06"), event.getUser()).queue()
             );
         }
         voteEvent.voters.put(userId, messageId);
