@@ -34,7 +34,6 @@ build/
 
 credential.properties
 .gitignore
-maps data.txt
 .settings/
 .png
 temp.txt
@@ -45,3 +44,4 @@ states - Copy.csv
 questions.txt
 command upsert data.md
 planning.txt
+random_stuff.txt
